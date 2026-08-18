@@ -1,0 +1,6 @@
+cd /home/suh/remove-me/ga_blog
+cat > .prettierignore << 'EOF'
+_includes/
+_layouts/
+_site/
+EOF
