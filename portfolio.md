@@ -40,7 +40,7 @@ projects:
     url: https://wp-next-headless.vercel.app/
     category: Headless WordPress
   - name: The Biocode System
-    url: https://thebiocodesystem.vercel.app/
+    url: https://www.thebiocodesystem.com/
     category: Next.js
   - name: Interior Design – Umally
     url: https://interiordesignumally.vercel.app/

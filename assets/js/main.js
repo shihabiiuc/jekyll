@@ -63,16 +63,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // Homepage Hero section
-/**
- * Hero background — slow-drifting geometric outlines (triangles + hexagons).
- * Save as assets/js/hero.js
- *
- * - Reads its two colors from the --hero-shape-color CSS custom properties
- *   set on .hero in _hero.scss, so palette changes stay in one place.
- * - Respects prefers-reduced-motion: draws a single static frame instead
- *   of animating.
- * - Pauses the animation loop when the tab isn't visible.
- */
 (function () {
   var canvas = document.getElementById("hero-canvas");
   if (!canvas || !canvas.getContext) return;
@@ -227,12 +217,6 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 
 // portfolio
-/**
- * Portfolio filter
- * Filters .project-card elements inside #portfolio-grid based on the
- * data-filter value of the clicked .filter-btn, matching it against
- * each card's data-category attribute.
- */
 (function () {
   "use strict";
 

@@ -31,13 +31,13 @@ title: Home
     <div class="hero__visual">
       <div class="hero__frame">
         <img
-          src="/assets/images/headshot.jpg"
-          alt="Portrait of Shihab Ul Hoque, web developer"
-          class="hero__photo"
-          width="420"
-          height="420"
-          loading="eager"
-          fetchpriority="high"
+        src="{{ '/assets/images/headshot.jpg' | relative_url }}"
+        alt="Portrait of Shihab Ul Hoque, web developer"
+        class="hero\_\_photo"
+        width="420"
+        height="420"
+        loading="eager"
+        fetchpriority="high"
         >
       </div>
 
@@ -50,7 +50,7 @@ title: Home
   </div>
 </section>
 
-<section class="stats-cta">
+<section class="stats-cta"> 
   <div class="stats-cta__inner">
     <h2 class="stats-cta__heading">
       I've built <span class="stats-cta__highlight">500+</span> websites
@@ -61,12 +61,10 @@ title: Home
       clients who just needed something that works, loads fast, and looks
       sharp. Real projects, real launches, real results.
     </p>
-    <a href="/portfolio/" class="stats-cta__cta">
-      See My Portfolio <span aria-hidden="true">→</span>
-    </a>
+      <a href="{{ '/portfolio/' | relative_url }}" class="stats-cta__cta">
+        See My Portfolio <span aria-hidden="true">→</span>
+      </a>
   </div>
 </section>
 
-<section>
-<h2>Khela hobe</h2>
-</section>
+{% include about.html %}
