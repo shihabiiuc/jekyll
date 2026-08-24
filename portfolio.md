@@ -102,3 +102,5 @@ projects:
 </div>
 
 <p class="portfolio-empty" id="portfolio-empty" hidden>No projects in this category yet.</p>
+
+{% include cta.html %}

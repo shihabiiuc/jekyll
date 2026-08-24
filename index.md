@@ -23,8 +23,8 @@ title: Home
       <p class="hero__muted">Mobile-responsive, SEO-friendly &amp; high-performing</p>
 
       <div class="hero__actions">
-        <a href="#work" class="hero__btn hero__btn--primary">View My Work</a>
-        <a href="#contact" class="hero__btn hero__btn--ghost">Get in Touch</a>
+        <a href="{{ '/portfolio/' | relative_url }}" class="hero__btn hero__btn--primary">View My Work</a>
+        <a href="{{ '/contact/' | relative_url }}" class="hero__btn hero__btn--ghost">Get in Touch</a>
       </div>
     </div>
 
