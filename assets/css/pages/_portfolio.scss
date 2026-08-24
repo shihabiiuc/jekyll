@@ -1,0 +1,215 @@
+// portfolio page
+$category-colors: (
+  "wordpress": #21759b,
+  "headless-wordpress": #9333ea,
+  "next-js": #111827,
+  "astro": #ff5d01,
+);
+.portfolio-header {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 2.5rem;
+  text-align: center;
+}
+
+.portfolio-eyebrow {
+  font-family: $font;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-accent;
+  margin: 0 0 0.9rem;
+}
+
+.portfolio-title {
+  font-family: $font;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: $color-text;
+  margin: 0 0 1rem;
+}
+
+.portfolio-intro {
+  font-family: $font;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba($color-text, 0.72);
+  margin: 0;
+}
+
+.portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+
+.filter-btn {
+  font-family: $font;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: $color-text;
+  background: transparent;
+  border: 1px solid $color-border;
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    border-color: $color-accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+
+  &.is-active {
+    background: $color-accent;
+    border-color: $color-accent;
+    color: #ffffff;
+
+    .filter-count {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+
+.filter-count {
+  font-family: $font;
+  font-size: 0.78rem;
+  color: rgba($color-text, 0.45);
+}
+
+.portfolio-grid {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.project-card {
+  --card-accent: #{map-get($category-colors, "wordpress")};
+
+  position: relative;
+  border: 1px solid $color-border;
+  border-radius: 10px;
+  padding: 1.5rem;
+  background: $color-bg;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--card-accent);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  }
+
+  &.is-hidden {
+    display: none;
+  }
+
+  @each $slug, $color in $category-colors {
+    &[data-category="#{$slug}"] {
+      --card-accent: #{$color};
+    }
+  }
+}
+
+.project-card__tag {
+  font-family: $font;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba($color-text, 0.6);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.project-card__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--card-accent);
+  flex-shrink: 0;
+}
+
+.project-card__name {
+  font-family: $font;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: $color-text;
+  margin: 0 0 1rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.project-card__link {
+  font-family: $font;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--card-accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  span {
+    transition: transform 0.15s ease;
+  }
+
+  &:hover span,
+  &:focus-visible span {
+    transform: translate(2px, -2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--card-accent);
+    outline-offset: 3px;
+  }
+}
+
+.portfolio-empty {
+  font-family: $font;
+  text-align: center;
+  color: rgba($color-text, 0.55);
+  padding: 0 1.5rem 5rem;
+}
+
+@media (max-width: 480px) {
+  .portfolio-header {
+    padding: 3.5rem 1.25rem 2rem;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .filter-btn,
+  .project-card__link span {
+    transition: none;
+  }
+}

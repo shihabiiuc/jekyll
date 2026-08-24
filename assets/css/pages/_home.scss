@@ -1,0 +1,326 @@
+// homepage Hero section
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: $color-bg-dark;
+  color: $color-text-dark;
+  padding: 6rem 1.5rem;
+
+  // Exposed as CSS custom properties so hero.js can read the same
+  // palette instead of hard-coding colors in JS.
+  --hero-shape-color: #{$color-accent};
+  --hero-shape-color-alt: #{$color-accent-glow};
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: $z-hero-canvas;
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: $z-hero-content;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+// ---- Content ---------------------------------------------------------------
+.hero__content {
+  max-width: 42rem;
+}
+
+.hero__eyebrow {
+  font-family: $font;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-accent-glow;
+  margin: 0 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    background: $color-accent-glow;
+  }
+}
+
+.hero__heading {
+  font-family: $font;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  margin: 0 0 1.25rem;
+  color: $color-text-dark;
+}
+
+.hero__heading-accent {
+  color: cta__heading;
+}
+
+.hero__description {
+  font-family: $font;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba($color-text-dark, 0.86);
+  margin: 0 0 1rem;
+  max-width: 34rem;
+}
+
+.hero__muted {
+  font-family: $font;
+  font-size: 0.9rem;
+  color: $color-text-dark-muted;
+  margin: 0 0 2.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $color-accent-glow;
+    flex-shrink: 0;
+  }
+}
+
+// ---- Actions ---------------------------------------------------------------
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero__btn {
+  font-family: $font;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 0.85rem 1.6rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+
+  &:focus-visible {
+    outline: 2px solid $color-accent-glow;
+    outline-offset: 3px;
+  }
+
+  &--primary {
+    background: $color-accent;
+    color: #ffffff;
+
+    &:hover {
+      background: darken($color-accent, 8%);
+      transform: translateY(-1px);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $color-text-dark;
+    border-color: rgba($color-text-dark, 0.25);
+
+    &:hover {
+      border-color: $color-accent-glow;
+      color: $color-accent-glow;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// ---- Visual: headshot in a rotating-glow hex frame -------------------------
+.hero__visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero__frame {
+  color: red;
+}
+
+.hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: $color-bg-dark-alt;
+}
+
+.hero__badge {
+  position: absolute;
+  right: -0.5rem;
+  bottom: 0.5rem;
+  z-index: 2;
+  background: $color-bg-dark-alt;
+  border: 1px solid rgba($color-accent-glow, 0.35);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hero__badge-number {
+  font-family: $font;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: $color-accent-glow;
+}
+
+.hero__badge-label {
+  font-family: $font;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-dark-muted;
+  margin-top: 0.15rem;
+}
+
+// ---- Responsive --------------------------------------------------------
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .hero__content {
+    max-width: none;
+    order: 2;
+  }
+
+  .hero__visual {
+    order: 1;
+  }
+
+  .hero__eyebrow,
+  .hero__muted {
+    justify-content: center;
+  }
+
+  .hero__description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 4.5rem 1.25rem;
+  }
+
+  .hero__badge {
+    right: 0.25rem;
+  }
+}
+
+// ---- Reduced motion ------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  .hero__frame::before {
+    animation: none;
+  }
+
+  .hero__btn {
+    transition: none;
+  }
+}
+
+// homepage - portfolio section
+.stats-cta {
+  background-color: #efefef;
+  padding: 6rem 1.5rem;
+  text-align: center;
+
+  &__inner {
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+
+  &__heading {
+    font-size: clamp(2rem, 4vw + 1rem, 3rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin: 0 0 1.25rem;
+    color: #000d58;
+  }
+
+  &__highlight {
+    color: #005ac9;
+    text-shadow: 0 0 24px rgba($color-accent-glow, 0.5);
+  }
+
+  &__description {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #000000;
+    margin: 0 auto 2.25rem;
+    max-width: 36rem;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 999px;
+    background: black;
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+    box-shadow: 0 0 0 rgba($color-accent-glow, 0);
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba($color-accent-glow, 0.35);
+    }
+
+    span {
+      transition: transform 0.2s ease;
+    }
+
+    &:hover span {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    padding: 4.5rem 1.25rem;
+  }
+}

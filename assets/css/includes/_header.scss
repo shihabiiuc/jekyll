@@ -1,0 +1,142 @@
+// Header and navigation
+.site-header {
+  font-family: $font;
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background: $color-bg;
+  border-bottom: 1px solid $color-border;
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: $header-height;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .site-logo {
+    display: flex;
+    align-items: center;
+    line-height: 0;
+
+    img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+  }
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+
+  a {
+    color: $color-text;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    padding-block: 0.25rem;
+    transition: color 0.2s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: $color-accent;
+      transition: width 0.2s ease;
+    }
+
+    &:hover,
+    &[aria-current="page"] {
+      color: $color-accent;
+    }
+
+    &:hover::after,
+    &[aria-current="page"]::after {
+      width: 100%;
+    }
+  }
+}
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: $z-header + 1;
+
+  &__bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: $color-text;
+    border-radius: 2px;
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  // Morph into an X when nav is open
+  &[aria-expanded="true"] {
+    .menu-toggle__bar:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .menu-toggle__bar:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle__bar:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+}
+@media (max-width: $breakpoint-mobile) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .site-nav {
+    position: fixed;
+    inset: $header-height 0 0 0;
+    z-index: $z-nav-mobile;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background: $color-bg;
+    padding: 1rem 1.25rem 2rem;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+
+    a {
+      width: 100%;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid $color-border;
+      font-size: 1.05rem;
+
+      &::after {
+        display: none; // underline animation is a desktop-hover affordance
+      }
+    }
+
+    &.is-open {
+      transform: translateX(0);
+    }
+  }
+}
+// Prevent body scroll when mobile nav is open
+body.nav-open {
+  overflow: hidden;
+}

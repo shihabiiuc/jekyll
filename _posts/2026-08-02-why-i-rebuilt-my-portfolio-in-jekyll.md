@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Why I Rebuilt My Portfolio in Jekyll After Years on WordPress"
-date: 2026-08-18 17:27:26 +0600
+date: 2026-08-02 17:27:26 +0600
 categories: [dev-notes]
 tags: [jekyll, wordpress, static-sites, freelance]
 image: /assets/images/posts/musemind-ux-agency-qp9LPDZAOpE-unsplash.jpg
@@ -12,6 +12,8 @@ image: /assets/images/posts/musemind-ux-agency-qp9LPDZAOpE-unsplash.jpg
 </figure>
 
 I've built more WordPress sites than I can count. It's still what I reach for when a client needs a CMS their team can actually log into and manage themselves. But my own site is a different problem — I'm not handing it off to anyone, and every month it sat on WordPress cost me something in load time, plugin upkeep, and attack surface I didn't need for a handful of pages and a blog. So I rebuilt it in Jekyll. Here's what that decision actually looked like from the inside.
+
+{% include cta.html %}
 
 ## The maintenance tax nobody budgets for
 

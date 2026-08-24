@@ -68,3 +68,4 @@ title: Home
 </section>
 
 {% include about.html %}
+{% include cta.html %}
