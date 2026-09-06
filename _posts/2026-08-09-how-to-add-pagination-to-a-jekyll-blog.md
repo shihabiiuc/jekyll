@@ -4,11 +4,11 @@ title: "How to Add Pagination to a Jekyll Blog"
 date: 2026-08-09 20:30:00 +0600
 categories: [dev-notes]
 tags: [jekyll, pagination, static-sites, blogging, web-development]
-image: /assets/images/posts/francesco-liotti-3HP6_D9hxFY-unsplash.jpg
+image: /assets/images/posts/spacejoy-7fX2YfJIrOQ-unsplash.jpg
 ---
 
 <figure class="post-hero">
-  <img src="{{ '/assets/images/posts/francesco-liotti-3HP6_D9hxFY-unsplash.jpg' | relative_url }}" alt="Developer working on a modern website" />
+  <img src="{{ '/assets/images/posts/spacejoy-7fX2YfJIrOQ-unsplash.jpg' | relative_url }}" alt="Developer working on a modern website" />
 </figure>
 
 If your Jekyll blog only has a handful of posts, displaying every post on one page is perfectly fine.
